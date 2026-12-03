@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-language MATH 1250L RStudio reference for data handling, statistics, graphs, probability, regression, and sampling.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://love.ashquack.workers.dev/math-1250l-rstudio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Study Bench">
+  <meta property="og:title" content="MATH 1250L - RStudio Cheat Sheet | Study Bench">
+  <meta property="og:description" content="Course commands and examples for MATH 1250L in RStudio.">
+  <meta property="og:url" content="https://love.ashquack.workers.dev/math-1250l-rstudio.html">
+  <meta name="theme-color" content="#153731">
+  <title>MATH 1250L - RStudio Cheat Sheet | Study Bench</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cheat-sheet{max-width:900px;padding-top:24px;padding-bottom:56px;font-size:16px;line-height:1.6}
+    .cheat-sheet h1{font:700 2rem/1.25 Arial,Helvetica,sans-serif;letter-spacing:normal;margin:12px 0 20px}
+    .cheat-sheet h2{font:700 1.4rem/1.3 Arial,Helvetica,sans-serif;letter-spacing:normal;margin:34px 0 10px}
+    .cheat-sheet h3{font:700 1.05rem/1.4 Arial,Helvetica,sans-serif;margin:22px 0 8px}
+    .cheat-sheet p,.cheat-sheet li{font-size:16px}
+    .cheat-sheet pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f1ec;border-left:3px solid #8b9988;padding:12px 14px;margin:8px 0 14px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .cheat-sheet ul{padding-left:24px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="index.html" aria-label="Study Bench home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h11l3 3 3-3h11v25H23l-3 3-3-3H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 11v24M10 14h6M10 19h6M25 14h5M25 19h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Study Bench<span class="brand-sub">small steps. solid understanding.</span></span>
+    </a>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="lessons.html" aria-current="location">Lessons</a><a href="printables.html">Printables</a><a href="about.html">About</a><a class="nav-cta" href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main" class="cheat-sheet wrap">
+    <h1>MATH 1250L - RStudio Cheat Sheet</h1>
+
+    <h2>INSTRUCTOR'S CHECKLIST</h2>
+    <p>Arithmetic: +, -, *, /, ^</p>
+    <p>Functions: sqrt(), c(), nrow(), ncol(), colnames(), hist(), stripchart(), mean(), median(), plot(), cor(), lm(), abline(), sum(), sd(), pnorm(), qnorm(), sample()</p>
+    <p>Additional skills:</p>
+    <ul>
+      <li>&lt;- Store values and vectors</li>
+      <li>[] Access individual vector elements</li>
+      <li>$ Access individual dataset columns</li>
+      <li>Import data from a script</li>
+    </ul>
+
+    <h2>DATA HANDLING</h2>
+    <p>Import dataset:</p>
+    <pre><code>carnival &lt;- read.csv("https://raw.githubusercontent.com/DanielleQuinn/datasets/refs/heads/main/carnivals.csv")</code></pre>
+    <p>Number of rows:</p>
+    <pre><code>nrow(carnival)</code></pre>
+    <p>Number of columns:</p>
+    <pre><code>ncol(carnival)</code></pre>
+    <p>Display column names:</p>
+    <pre><code>colnames(carnival)</code></pre>
+    <p>Access a specific column:</p>
+    <pre><code>carnival$temperature</code></pre>
+    <p>Access the third value in a column:</p>
+    <pre><code>carnival$temperature[3]</code></pre>
+    <p>Create and store a vector:</p>
+    <pre><code>x &lt;- c(2, 4, 6)</code></pre>
+    <p>Display the vector:</p>
+    <pre><code>x</code></pre>
+
+    <h2>BASIC CALCULATIONS</h2>
+    <pre><code>Addition:       2+3
+Subtraction:    5-2
+Multiplication: 4*3
+Division:       8/2
+Exponent:       3^2
+Square root:    sqrt(25)</code></pre>
+
+    <h2>DESCRIPTIVE STATISTICS</h2>
+    <p>Mean (average):</p>
+    <pre><code>mean(carnival$temperature)</code></pre>
+    <p>Median (middle value):</p>
+    <pre><code>median(carnival$temperature)</code></pre>
+    <p>Sample standard deviation:</p>
+    <pre><code>sd(carnival$temperature)</code></pre>
+
+    <h2>HISTOGRAM</h2>
+    <pre><code>hist(carnival$temperature,
+     main = "Carnival Temperatures",
+     xlab = "Temperature")</code></pre>
+    <ul>
+      <li>main = graph title</li>
+      <li>xlab = horizontal axis label</li>
+      <li>Vertical axis shows frequency by default.</li>
+    </ul>
+
+    <h2>STACKED DOT PLOT</h2>
+    <pre><code>stripchart(carnival$food_trucks,
+           method = "stack", offset = 0.5,
+           at = 0, pch = 19,
+           col = "aquamarine",
+           main = "Food Trucks",
+           xlab = "Count")</code></pre>
+    <ul>
+      <li>method = "stack" stacks repeated values</li>
+      <li>offset = spacing between stacked dots</li>
+      <li>at = starting position</li>
+      <li>pch = dot shape (19 is a solid circle)</li>
+      <li>col = colour</li>
+      <li>main = graph title</li>
+      <li>xlab = horizontal axis label</li>
+    </ul>
+    <p>Describe distributions using:</p>
+    <ul>
+      <li>Symmetrical, left-skewed or right-skewed</li>
+      <li>Unimodal, bimodal or multimodal</li>
+      <li>Approximate centre (include units)</li>
+    </ul>
+
+    <h2>SCATTERPLOT</h2>
+    <pre><code>plot(main = "Coffee Sales vs Temperature",
+     x = carnival$temperature,
+     y = carnival$coffee_sales,
+     xlab = "Temperature",
+     ylab = "Sales",
+     col = "purple")</code></pre>
+    <ul>
+      <li>x = explanatory variable</li>
+      <li>y = response variable</li>
+      <li>main = graph title</li>
+      <li>xlab = horizontal axis label</li>
+      <li>ylab = vertical axis label</li>
+      <li>col = colour</li>
+    </ul>
+
+    <h2>CORRELATION</h2>
+    <pre><code>cor(carnival$temperature,
+    carnival$coffee_sales)</code></pre>
+    <p>Measures the strength and direction of a linear relationship.</p>
+    <ul>
+      <li>Positive = positive relationship</li>
+      <li>Negative = negative relationship</li>
+      <li>Closer to 0 = weaker</li>
+      <li>Closer to -1 or +1 = stronger</li>
+    </ul>
+
+    <h2>LINEAR REGRESSION</h2>
+    <pre><code>lm(coffee_sales ~ temperature,
+   data = carnival)</code></pre>
+    <p>Format: lm(response ~ explanatory, data = dataset)</p>
+    <ul>
+      <li>(Intercept) = y-intercept (a)</li>
+      <li>temperature = slope (b)</li>
+    </ul>
+    <p>Regression equation: Predicted y = a + bx</p>
+    <p>Residual = observed - predicted</p>
+
+    <h2>ADDING A REGRESSION LINE</h2>
+    <pre><code>abline(a = 5026.1522, b = -24.8346,
+       col = "pink", lwd = 2)</code></pre>
+    <ul>
+      <li>a = intercept obtained from lm()</li>
+      <li>b = slope obtained from lm()</li>
+      <li>col = line colour</li>
+      <li>lwd = line width</li>
+    </ul>
+    <p>Run this after creating the scatterplot. Use the intercept and slope obtained from your regression.</p>
+
+    <h2>DISCRETE PROBABILITY DISTRIBUTIONS</h2>
+    <h3>1. Expected value E(X)</h3>
+    <pre><code>x &lt;- c(0, 1, 2)
+p &lt;- c(0.2, 0.5, 0.3)
+
+mult &lt;- x*p
+sum(mult)</code></pre>
+    <p>x = possible outcomes<br>p = corresponding probabilities</p>
+    <p>Multiply each outcome by its probability, then add the results.</p>
+    <p>Expected value = 1.1</p>
+
+    <h3>2. Variance Var(X)</h3>
+    <pre><code>sum((x-1.1)^2*p)</code></pre>
+    <p>x = possible outcomes<br>1.1 = expected value calculated above<br>p = corresponding probabilities</p>
+    <p>Subtract the expected value from each outcome, square the differences, multiply by their probabilities, then add them.</p>
+    <p>Variance = 0.49</p>
+
+    <h3>3. Standard deviation SD(X)</h3>
+    <pre><code>sqrt(0.49)</code></pre>
+    <p>0.49 = variance calculated above</p>
+    <p>Standard deviation = 0.7</p>
+
+    <h2>NORMAL DISTRIBUTIONS</h2>
+    <p>pnorm() finds probability given a value.<br>qnorm() finds a value given a probability.</p>
+    <p>Example: mean = 40, standard deviation = 2</p>
+    <p>Probability BELOW 37:</p>
+    <pre><code>pnorm(37, mean = 40, sd = 2)</code></pre>
+    <p>Probability ABOVE 37:</p>
+    <pre><code>1 - pnorm(37, mean = 40, sd = 2)</code></pre>
+    <p>Probability BETWEEN 37 and 43:</p>
+    <pre><code>pnorm(43, mean = 40, sd = 2) -
+pnorm(37, mean = 40, sd = 2)</code></pre>
+    <p>Find the 90th percentile:</p>
+    <pre><code>qnorm(0.90, mean = 40, sd = 2)</code></pre>
+    <p>Returns the value below which 90% of observations lie. Enter probabilities as decimals.</p>
+
+    <h2>RANDOM SAMPLING</h2>
+    <p>Take and store a random sample:</p>
+    <pre><code>mysample &lt;- sample(carnival$temperature,
+                   size = 10)</code></pre>
+    <p>mysample = name of the stored sample<br>carnival$temperature = data to sample from<br>size = number of values randomly selected</p>
+    <p>Calculate the mean of that sample:</p>
+    <pre><code>mean(mysample)</code></pre>
+    <p>Repeat both commands to obtain ten different sample means. Store all ten sample means in a vector called myxbars using c().</p>
+    <p>Calculate the mean of the sample means:</p>
+    <pre><code>mean(myxbars)</code></pre>
+    <p>Calculate the standard deviation of the sample means:</p>
+    <pre><code>sd(myxbars)</code></pre>
+    <p>Theoretical sampling distribution:<br>Mean = population mean<br>Standard error = population SD / sqrt(sample size)</p>
+
+    <h2>SUBMISSION REMINDERS</h2>
+    <ul>
+      <li>Do not include &gt; when submitting R code.</li>
+      <li>Do not include [1] when submitting output.</li>
+      <li>Follow the requested decimal places.</li>
+      <li>Include units where required.</li>
+      <li>Give graphs meaningful titles and labels.</li>
+      <li>Ensure pasted graphs are correct and legible.</li>
+      <li>Capitals matter.</li>
+      <li>Ensure closing parentheses.</li>
+    </ul>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-signoff"><a class="brand" href="index.html">Study Bench</a><p>Small steps. Solid understanding.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="lessons.html" aria-current="location">Lessons</a><a href="printables.html">Printables</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></footer>
+</body>
+</html>
